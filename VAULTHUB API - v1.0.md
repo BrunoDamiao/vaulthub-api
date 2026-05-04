@@ -673,7 +673,13 @@ Fase    Feature             Complexidade Impacto        Portfólio
 13      Coverage report       🟢 Baixa                  ⭐⭐⭐                          ✅ DONE
 14      Documentação — Swagger🟡 Média                  ⭐⭐⭐⭐                        ✅ DONE
 15      Docker — Container    🟡 Média                  ⭐⭐⭐⭐                        ✅ DONE
-16      CI/CD - pipelines     🟢 Baixa                  ⭐⭐⭐⭐⭐  ← GitHub Actions    ✅ DONE
+
+16      Deploy (completo)     🟢 Baixa                  ⭐⭐⭐⭐⭐                      
+16.1    Github                🟢 Baixa                  ⭐⭐⭐      ← repositorio       ✅ DONE
+16.2    Backblaze B2          🟢 Baixa                  ⭐⭐⭐⭐⭐  ← storage R2(Cloudflare R2)        
+16.3    Railway               🟢 Baixa                  ⭐⭐⭐⭐⭐  ← Hospedagem        
+16.4    Workflow CI/CD        🟢 Baixa                  ⭐⭐⭐⭐⭐  ← GitHub Actions    
+<!-- 16      CI/CD - pipelines     🟢 Baixa                  ⭐⭐⭐⭐⭐  ← GitHub Actions    ✅ DONE -->
 17      README                🟢 Baixa                  ⭐⭐⭐⭐⭐  
 
 ***menos critico:***
@@ -1227,3 +1233,4 @@ Observabilidade	               ⏳
 Manutenção	                   ⏳
 
 ***Seu projeto já tem uma base sólida. O que falta é a camada de entrega e operação — que é exatamente o DevOps.***
+

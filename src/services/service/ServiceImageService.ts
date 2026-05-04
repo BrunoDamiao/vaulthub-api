@@ -1,7 +1,10 @@
 // src/services/service/ServiceImageService.ts
 import { NotFoundError } from '@/core/errors/customized/NotFoundError';
 import { ServiceRepositoryInterface } from '@/entities/Service/ServiceRepositoryInterface';
-import { StorageService } from '@/infrastructure/storage/StorageService';
+// Storage MinIO/S3
+// import { StorageService } from '@/infrastructure/storage/StorageService';
+// Storage ImageKit
+import { StorageServiceImageKit as StorageService } from '@/infrastructure/storage/StorageServiceImageKit';
 
 export interface ServiceImageServiceInterface {
   exec(userId: string, serviceId: string, buffer: Buffer, filename: string): Promise<{ imageUrl: string }>;

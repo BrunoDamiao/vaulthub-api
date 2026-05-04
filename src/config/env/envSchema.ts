@@ -35,4 +35,8 @@ export const envSchema = z.object({
   STORAGE_BUCKET: z.string(),
   STORAGE_REGION: z.string().default('us-east-1'),
   STORAGE_URL_PUBLIC: z.string().url(),
+
+  /** Storage ImageKit (produção) */
+  IMAGEKIT_PRIVATE_KEY: z.string().optional(),
+  IMAGEKIT_URL_ENDPOINT: z.string().url().optional(),
 });

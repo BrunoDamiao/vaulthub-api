@@ -45,4 +45,9 @@ export const config = {
     urlPublic: parsedEnv.data.STORAGE_URL_PUBLIC,
   },
 
+  imageKit: {
+    privateKey: parsedEnv.data.IMAGEKIT_PRIVATE_KEY,
+    urlEndpoint: parsedEnv.data.IMAGEKIT_URL_ENDPOINT,
+  },
+
 };
