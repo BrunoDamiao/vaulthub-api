@@ -1,0 +1,21 @@
+info:
+  name: Delete user
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/:id"
+  params:
+    - name: id
+      value: f1808b92-8fcd-462c-8e26-fdca8d7c11bf
+      type: path
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

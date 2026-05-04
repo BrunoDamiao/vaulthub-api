@@ -1,0 +1,26 @@
+info:
+  name: Delete services
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/services/:id"
+  params:
+    - name: id
+      value: 62c91a03-6b06-4e81-96af-bff1b410890c
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Gmail Business",
+        "notes": "Serviço de email corporativo do Google"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

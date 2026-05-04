@@ -1,0 +1,29 @@
+info:
+  name: Update user
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users/:id"
+  params:
+    - name: id
+      value: f1808b92-8fcd-462c-8e26-fdca8d7c11bf
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Benjamin Silva",
+          "email": "benja@vaulthub.com",
+          "role": "manager"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

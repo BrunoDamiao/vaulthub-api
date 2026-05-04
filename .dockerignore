@@ -1,0 +1,33 @@
+# Dependências — o Docker instala dentro do container
+node_modules
+
+# Build anterior — o Docker gera um novo
+dist
+
+# Variáveis de ambiente — não devem entrar na imagem
+.env
+.env.*
+
+# Arquivos de teste — não pertencem à produção
+tests
+*.test.ts
+*.spec.ts
+vitest.config.*
+coverage
+
+# Controle de versão
+.git
+.gitignore
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode
+.idea
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore

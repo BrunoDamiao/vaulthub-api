@@ -1,0 +1,11 @@
+{
+  "schema": { "variable": "DATABASE_SCHEMA" },
+  "create-schema": true,
+  "migrations-schema": { "variable": "DATABASE_SCHEMA" },
+  "migrations-table": "pgmigrations_test",
+  "create-migrations-schema": true,
+  "migration-filename-format": "index",
+  "migration-file-language": "ts",
+  "migrations-dir": "src/infrastructure/database/migrations",
+  "databaseUrl": { "variable": "DATABASE_URL" }
+}

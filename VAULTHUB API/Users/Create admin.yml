@@ -1,0 +1,24 @@
+info:
+  name: Create admin
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users/create"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Admin User",
+        "email": "{{adminEmail}}",
+        "password": "{{adminPassword}}",
+        "role": "admin"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

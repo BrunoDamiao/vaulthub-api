@@ -1,0 +1,22 @@
+info:
+  name: Create categories EMAIL
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/categories"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Emails",
+        "notes": "Contas de email pessoais e profissionais"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

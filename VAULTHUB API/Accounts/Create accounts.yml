@@ -1,0 +1,25 @@
+info:
+  name: Create accounts
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/accounts"
+  body:
+    type: json
+    data: |-
+      {
+        "service_id": "a44dd2f2-ffcf-4b7e-9c79-efa012d30bf7",
+        "name": "Conta Pessoal",
+        "email": "bruno@gmail.com",
+        "password": "minha-senha-super-secreta",
+        "notes": "Conta principal de email pessoal"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: Upload Img services
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/services/:id/image"
+  params:
+    - name: id
+      value: a44dd2f2-ffcf-4b7e-9c79-efa012d30bf7
+      type: path
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - /home/bruno/Imagens/Gemini_Generated_Image_eu_01.png
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

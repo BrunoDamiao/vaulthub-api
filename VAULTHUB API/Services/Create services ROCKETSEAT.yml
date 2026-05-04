@@ -1,0 +1,25 @@
+info:
+  name: Create services ROCKETSEAT
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/services"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": "6ab086c4-8bd9-4d01-a328-b183d818a2b9",
+        "title": "Rocketseat",
+        "image": "https://logo.clearbit.com/rocketseat.com.br",
+        "url": "https://rocketseat.com.br",
+        "notes": "Plataforma de ensino de programação"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

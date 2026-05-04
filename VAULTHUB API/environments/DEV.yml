@@ -1,0 +1,16 @@
+name: DEV
+variables:
+  - name: baseUrl
+    value: http://localhost:3333/api-vaulthub/v1
+  - name: adminEmail
+    value: admin@vaulthub.com
+  - name: adminPassword
+    value: admin123
+  - name: staffEmail
+    value: staff@vaulthub.com
+  - name: staffPassword
+    value: staff123
+  - secret: true
+    name: adminToken
+  - secret: true
+    name: staffToken

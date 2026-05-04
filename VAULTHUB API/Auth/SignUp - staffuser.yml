@@ -1,0 +1,23 @@
+info:
+  name: SignUp - staffuser
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Bruno Silva",
+        "email": "{{staffEmail}}",
+        "password": "{{staffPassword}}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

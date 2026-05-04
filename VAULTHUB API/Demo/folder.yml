@@ -1,0 +1,7 @@
+info:
+  name: Demo
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

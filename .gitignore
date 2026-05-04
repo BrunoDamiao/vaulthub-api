@@ -1,0 +1,25 @@
+node_modules
+.env
+.env.test
+.env.production
+.devdbrc
+
+# Docker
+docker-compose.override.yml
+
+# Dados locais
+postgres_data/
+
+# Build
+dist/
+
+# Testes
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+info:
+  name: Update accounts
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/accounts/:id"
+  params:
+    - name: id
+      value: id_account
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Conta Pessoal Atualizada",
+        "password": "nova-senha-ainda-mais-secreta",
+        "notes": "Senha atualizada em 2026"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+info:
+  name: Read accounts
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseUrl}}/accounts/:id"
+  params:
+    - name: id
+      value: db0f9637-a44c-4b02-ba03-30b04af60dce
+      type: path
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

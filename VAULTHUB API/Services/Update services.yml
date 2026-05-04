@@ -1,0 +1,26 @@
+info:
+  name: Update services
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/services/:id"
+  params:
+    - name: id
+      value: 14ae0520-c3c5-4b25-a1c0-cafc94ba164c
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Gmail Business",
+        "notes": "Serviço de email corporativo do Google"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

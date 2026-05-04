@@ -1,0 +1,22 @@
+info:
+  name: Create categories CURSOS
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/categories"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Cursos",
+        "notes": "Plataformas de ensino online"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

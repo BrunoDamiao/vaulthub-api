@@ -1,0 +1,24 @@
+info:
+  name: Update Profile - staffuser
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/auth/me"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "Bruno Damião",
+          "email": "bruno@vaulthub.com"
+      }
+  auth:
+    type: bearer
+    token: "{{staffToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,497 @@
+@baseUrl = http://localhost:3333/api-vaulthub/v1
+
+### ============================================
+### VARIÁVEIS GLOBAIS
+### ============================================
+
+@adminEmail = admin@vaulthub.com
+@adminPassword = admin123
+@adminRole = admin
+@staffEmail = staff@vaulthub.com
+@staffPassword = staff123
+
+
+### ============================================
+### AUTH - staff
+### ============================================
+
+### [POST] Signup
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Bruno Silva",
+  "email": "{{staffEmail}}",
+  "password": "{{staffPassword}}"
+}
+
+### [POST] Login Staff
+# @name loginStaff
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{staffEmail}}",
+  "password": "{{staffPassword}}"
+}
+
+### Captura token staff
+@staffToken = {{loginStaff.response.body.$.data.token}}
+
+
+### [GET] Me
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{staffToken}}
+
+### [PUT] ME
+PUT {{baseUrl}}/auth/me
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+    "name": "Bruno Damião",
+    "email": "bruno@example.com"
+}
+
+### ============================================
+### USERS - admin
+### ============================================
+
+### [POST] CREATE
+# @name createUserAdmin
+POST {{baseUrl}}/users/create
+Content-Type: application/json
+
+{
+  "name": "Admin User",
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}",
+  "role": "admin"
+}
+
+### [POST] LOGIN ============ Admin ============
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Captura token admin
+@adminToken = {{loginAdmin.response.body.$.data.token}}
+
+### [GET] USERS LIST
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+### Captura ID: toogle/read/update/delete
+@userIdText02 = 9bd15d8e-ef14-421f-a9ef-6894c5cae2ab
+@userIdText = {{createUserAdmin.response.body.$.data.id}}
+
+### [GET] FIND BY ID
+GET {{baseUrl}}/users/{{userIdText02}}
+Authorization: Bearer {{adminToken}}
+
+### [PATCH] TOOGLE ACTIONS
+PATCH {{baseUrl}}/users/status/{{userIdText02}}
+Authorization: Bearer {{adminToken}}
+
+### [DELETE] USERS/:ID
+DELETE {{baseUrl}}/users/{{userIdText02}}
+Authorization: Bearer {{adminToken}}
+
+### [PUT] USERS/:ID
+PUT {{baseUrl}}/users/{{userIdText02}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+    "name": "Benjamin Silva",
+    "email": "benja@vaulthub.com",
+    "role": "manager"
+}
+
+### ============================================
+### CATEGORIES
+### ============================================
+
+### [GET] List categories
+GET {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+
+
+### [POST] Create category
+# @name createCategory
+POST {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Emails",
+  "notes": "Contas de email pessoais e profissionais"
+}
+
+### Captura categoryId
+@categoryId = {{createCategory.response.body.$.data.id}}
+
+### [POST] Create category 2
+# @name createCategory2
+POST {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Cursos",
+  "notes": "Plataformas de ensino online"
+}
+
+### Captura categoryId2
+@categoryId2 = {{createCategory2.response.body.$.data.id}}
+@categoryId20 = c8f37418-0789-4eb9-aa3e-b108cdaab167
+
+
+### [PUT] Update category
+PUT {{baseUrl}}/categories/{{categoryId2}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Emails Corporativos",
+  "notes": "Contas de email atualizadas"
+}
+
+
+### [DELETE] Delete category
+DELETE {{baseUrl}}/categories/{{categoryId20}}
+Authorization: Bearer {{adminToken}}
+
+
+### ============================================
+### SERVICES
+### ============================================
+
+### [GET] List all services
+GET {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+
+
+### [GET] List services by category
+GET {{baseUrl}}/services?categoryId={{categoryId}}
+Authorization: Bearer {{adminToken}}
+
+
+### [POST] Create service Gmail
+# @name createServiceGmail
+POST {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "category_id": "{{categoryId}}",
+  "title": "Gmail",
+  "image": "https://logo.clearbit.com/gmail.com",
+  "url": "https://gmail.com",
+  "notes": "Serviço de email do Google"
+}
+
+### Captura serviceId
+@serviceId = {{createServiceGmail.response.body.$.data.id}}
+
+
+### [POST] Create service Outlook
+# @name createServiceOutlook
+POST {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "category_id": "{{categoryId}}",
+  "title": "Outlook",
+  "image": "https://logo.clearbit.com/outlook.com",
+  "url": "https://outlook.com"
+}
+
+### Captura serviceId2
+@serviceId2 = {{createServiceOutlook.response.body.$.data.id}}
+
+
+### [POST] Create service Rocketseat
+# @name createServiceRocketseat
+POST {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "category_id": "{{categoryId2}}",
+  "title": "Rocketseat",
+  "image": "https://logo.clearbit.com/rocketseat.com.br",
+  "url": "https://rocketseat.com.br",
+  "notes": "Plataforma de ensino de programação"
+}
+
+### Captura serviceId3
+@serviceId3 = {{createServiceRocketseat.response.body.$.data.id}}
+
+
+### [PUT] Update service
+PUT {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Gmail Business",
+  "notes": "Serviço de email corporativo do Google"
+}
+
+
+### [DELETE] Delete service
+DELETE {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{adminToken}}
+
+
+### [PATCH] Upload imagem do serviço
+PATCH {{baseUrl}}/services/{{serviceId}}/image
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="gmail.png"
+Content-Type: image/png
+
+< ./gmail.png
+--boundary--
+
+
+### ============================================
+### ACCOUNTS (CREDENTIALS)
+### ============================================
+
+### [GET] List accounts
+GET {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+
+
+### [POST] Create account Gmail
+# @name createAccount
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "service_id": "{{serviceId}}",
+  "name": "Conta Pessoal",
+  "email": "bruno@gmail.com",
+  "password": "minha-senha-super-secreta",
+  "notes": "Conta principal de email pessoal"
+}
+
+### Captura accountId
+@accountId = {{createAccount.response.body.$.data.id}}
+
+
+### [POST] Create account Outlook
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "service_id": "{{serviceId2}}",
+  "name": "Conta Trabalho",
+  "email": "bruno@empresa.com",
+  "password": "senha-trabalho-123"
+}
+
+
+### [POST] Create account Rocketseat
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "service_id": "{{serviceId3}}",
+  "name": "Ignite NodeJS",
+  "email": "bruno@gmail.com",
+  "password": "rocketseat2024",
+  "notes": "Acesso ao curso de Node.js"
+}
+
+
+### [GET] Read account (com senha descriptografada)
+GET {{baseUrl}}/accounts/{{accountId}}
+Authorization: Bearer {{adminToken}}
+
+
+### [PUT] Update account
+PUT {{baseUrl}}/accounts/{{accountId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Conta Pessoal Atualizada",
+  "password": "nova-senha-ainda-mais-secreta",
+  "notes": "Senha atualizada em 2026"
+}
+
+
+### [DELETE] Delete account
+DELETE {{baseUrl}}/accounts/{{accountId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ============================================
+### TESTES DE PERMISSÃO (RBAC)
+### ============================================
+
+### [ERRO 403] Staff tenta criar categoria
+POST {{baseUrl}}/categories
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "title": "Streaming",
+  "notes": "Plataformas de vídeo"
+}
+
+
+### [ERRO 403] Staff tenta deletar service
+DELETE {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{staffToken}}
+
+
+### [OK 200] Staff cria account (permitido)
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{staffToken}}
+Content-Type: application/json
+
+{
+  "service_id": "{{serviceId}}",
+  "name": "Minha Conta Staff",
+  "email": "staff@gmail.com",
+  "password": "senha-staff-123"
+}
+
+
+### [OK 200] Staff lista accounts (permitido)
+GET {{baseUrl}}/accounts
+Authorization: Bearer {{staffToken}}
+
+
+### ============================================
+### TESTES DE VALIDAÇÃO
+### ============================================
+
+### [ERRO 400] Create category sem title
+POST {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "notes": "Sem título"
+}
+
+
+### [ERRO 400] Create service com URL inválida
+POST {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "category_id": "{{categoryId}}",
+  "title": "Netflix",
+  "url": "url-invalida"
+}
+
+
+### [ERRO 400] Create account sem service_id
+POST {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Sem serviço",
+  "email": "test@test.com"
+}
+
+
+### [ERRO 400] UUID inválido
+GET {{baseUrl}}/accounts/uuid-invalido
+Authorization: Bearer {{adminToken}}
+
+
+### ============================================
+### TESTES DE CONFLITO
+### ============================================
+
+### [ERRO 409] Categoria duplicada
+POST {{baseUrl}}/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Emails"
+}
+
+
+### [ERRO 409] Serviço duplicado na mesma categoria
+POST {{baseUrl}}/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "category_id": "{{categoryId}}",
+  "title": "Gmail"
+}
+
+
+### ============================================
+### TESTES DE NOT FOUND
+### ============================================
+
+### [ERRO 404] Update categoria inexistente
+PUT {{baseUrl}}/categories/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Categoria Inexistente"
+}
+
+
+### [ERRO 404] Read account inexistente
+GET {{baseUrl}}/accounts/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{adminToken}}
+
+
+### ============================================
+### TESTES DE COMPOSIÇÃO
+### ============================================
+
+### [OK 200] List accounts (verifica composição category + service)
+# Deve retornar: { category: {id, title}, service: {id, title, image, url} }
+GET {{baseUrl}}/accounts
+Authorization: Bearer {{adminToken}}
+
+
+### [OK 200] Read account (verifica senha descriptografada)
+# Deve retornar: { password: "minha-senha-super-secreta" }
+GET {{baseUrl}}/accounts/{{accountId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ============================================
+### LIMPEZA (executar no final dos testes)
+### ============================================
+
+### Delete todas as accounts criadas
+DELETE {{baseUrl}}/accounts/{{accountId}}
+Authorization: Bearer {{adminToken}}
+
+### Delete todos os services criados
+DELETE {{baseUrl}}/services/{{serviceId}}
+Authorization: Bearer {{adminToken}}
+
+### Delete todas as categories criadas
+DELETE {{baseUrl}}/categories/{{categoryId}}
+Authorization: Bearer {{adminToken}}

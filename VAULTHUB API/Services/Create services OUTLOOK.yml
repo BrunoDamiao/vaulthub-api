@@ -1,0 +1,24 @@
+info:
+  name: Create services OUTLOOK
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/services"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": "d114a911-8f28-4c20-96b0-9012899ad7ac",
+        "title": "Outlook",
+        "image": "https://logo.clearbit.com/outlook.com",
+        "url": "https://outlook.com"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

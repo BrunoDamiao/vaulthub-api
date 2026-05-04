@@ -1,0 +1,25 @@
+info:
+  name: Create services GMAIL
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/services"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": "d114a911-8f28-4c20-96b0-9012899ad7ac",
+        "title": "Gmail",
+        "image": "https://logo.clearbit.com/gmail.com",
+        "url": "https://gmail.com",
+        "notes": "Serviço de email do Google"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
