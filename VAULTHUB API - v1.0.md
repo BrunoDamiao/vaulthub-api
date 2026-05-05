@@ -676,8 +676,8 @@ Fase    Feature             Complexidade Impacto        Portfólio
 
 16      Deploy (completo)     🟢 Baixa                  ⭐⭐⭐⭐⭐                      
 16.1    Github                🟢 Baixa                  ⭐⭐⭐      ← repositorio       ✅ DONE
-16.2    Backblaze B2          🟢 Baixa                  ⭐⭐⭐⭐⭐  ← storage R2(Cloudflare R2)        
-16.3    Railway               🟢 Baixa                  ⭐⭐⭐⭐⭐  ← Hospedagem        
+16.2    imagekit.io           🟢 Baixa                  ⭐⭐⭐⭐    ← storage R2(Cloudflare R2) ✅ DONE        
+16.3    Railway               🟢 Baixa                  ⭐⭐⭐⭐⭐  ← Hospedagem api        
 16.4    Workflow CI/CD        🟢 Baixa                  ⭐⭐⭐⭐⭐  ← GitHub Actions    
 <!-- 16      CI/CD - pipelines     🟢 Baixa                  ⭐⭐⭐⭐⭐  ← GitHub Actions    ✅ DONE -->
 17      README                🟢 Baixa                  ⭐⭐⭐⭐⭐  
